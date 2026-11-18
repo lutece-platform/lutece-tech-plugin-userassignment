@@ -78,4 +78,30 @@ public class ResourceUserBusinessTest extends LuteceTestCase
 
         assertEquals( 0, list.size( ) );
     }
+
+    /**
+     * An admin user deleted while assigned to a resource is not returned as a null user
+     */
+    @Test
+    public void testFindUserOfDeletedUser( )
+    {
+        String strResourceType = "deleted_user_test";
+        ResourceUser resourceUser = new ResourceUser( );
+        resourceUser.setIdResource( 12 );
+        resourceUser.setResourceType( strResourceType );
+        resourceUser.getAdminUser( ).setUserId( 987654 );
+        resourceUser.setDateAssignment( Timestamp.valueOf( LocalDateTime.now( ).withNano( 0 ) ) );
+        resourceUser.setActive( true );
+        ResourceUserHome.create( resourceUser );
+
+        try
+        {
+            assertTrue( ResourceUserHome.findUserByResource( 12, strResourceType ).isEmpty( ) );
+            assertTrue( ResourceUserHome.findUserByResourceType( strResourceType ).isEmpty( ) );
+        }
+        finally
+        {
+            ResourceUserHome.deleteByResource( 12, strResourceType );
+        }
+    }
 }

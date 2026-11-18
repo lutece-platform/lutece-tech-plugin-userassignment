@@ -132,7 +132,7 @@ public class ResourceUserDAO implements IResourceUserDAO
 
             while ( daoUtil.next( ) )
             {
-                result.add( AdminUserHome.findByPrimaryKey( daoUtil.getInt( 1 ) ) );
+                addExistingUser( result, daoUtil.getInt( 1 ) );
             }
         }
 
@@ -151,7 +151,7 @@ public class ResourceUserDAO implements IResourceUserDAO
 
             while ( daoUtil.next( ) )
             {
-                result.add( AdminUserHome.findByPrimaryKey( daoUtil.getInt( 1 ) ) );
+                addExistingUser( result, daoUtil.getInt( 1 ) );
             }
         }
 
@@ -184,5 +184,23 @@ public class ResourceUserDAO implements IResourceUserDAO
             daoUtil.executeUpdate( );
         }
 
+    }
+
+    /**
+     * Adds a user to a list if he still exists: an admin user may have been deleted while assigned to a resource
+     * 
+     * @param listUsers
+     *            the list of users
+     * @param nIdUser
+     *            the id of the user
+     */
+    private static void addExistingUser( List<AdminUser> listUsers, int nIdUser )
+    {
+        AdminUser user = AdminUserHome.findByPrimaryKey( nIdUser );
+
+        if ( user != null )
+        {
+            listUsers.add( user );
+        }
     }
 }
