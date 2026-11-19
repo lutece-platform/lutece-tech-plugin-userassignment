@@ -67,6 +67,17 @@ public interface IResourceUserDAO
     List<ResourceUser> selectResourcesByUser( int userId, String resourceType, Plugin plugin );
 
     /**
+     * Counts the active assignments of a user, whatever the type of the resource
+     *
+     * @param nIdUser
+     *            the id of the user
+     * @param plugin
+     *            the plugin
+     * @return the number of active assignments of the user
+     */
+    int countActiveResourcesByUser( int nIdUser, Plugin plugin );
+
+    /**
      * Select all Users By resource.
      * 
      * @param userId

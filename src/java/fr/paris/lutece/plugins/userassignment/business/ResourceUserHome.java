@@ -162,4 +162,15 @@ public final class ResourceUserHome
         _dao.deleteAssignmentByResource( resourceID, resourceType, _plugin );
     }
 
+    /**
+     * Counts the active assignments of a user, whatever the type of the resource
+     *
+     * @param nIdUser
+     *            the id of the user
+     * @return the number of active assignments of the user
+     */
+    public static int countActiveResourcesByUser( int nIdUser )
+    {
+        return _dao.countActiveResourcesByUser( nIdUser, _plugin );
+    }
 }

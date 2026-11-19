@@ -56,6 +56,7 @@ public class ResourceUserDAO implements IResourceUserDAO
     private static final String SQL_SELECT_USER_BY_RESOURCE = "SELECT id_user FROM userassignment_resource_user WHERE id_resource = ? AND resource_type = ? AND is_active = 1 ";
     private static final String SQL_SELECT_USER_BY_RESOURCE_TYPE = "SELECT DISTINCT id_user FROM userassignment_resource_user WHERE resource_type = ? AND is_active = 1 ";
     private static final String SQL_DEACTIVATE_BY_USER_BY_RESOURCE = "UPDATE userassignment_resource_user set is_active = 0 WHERE id_user = ? AND id_resource = ? AND resource_type = ? ";
+    private static final String SQL_COUNT_ACTIVE_BY_USER = "SELECT COUNT(*) FROM userassignment_resource_user WHERE id_user = ? AND is_active = 1 ";
     private static final String SQL_DELETE_BY_RESOURCE = "DELETE FROM userassignment_resource_user WHERE id_resource = ? AND resource_type = ? ";
 
     @Override
@@ -117,6 +118,18 @@ public class ResourceUserDAO implements IResourceUserDAO
             }
         }
         return result;
+    }
+
+    @Override
+    public int countActiveResourcesByUser( int nIdUser, Plugin plugin )
+    {
+        try ( DAOUtil daoUtil = new DAOUtil( SQL_COUNT_ACTIVE_BY_USER, plugin ) )
+        {
+            daoUtil.setInt( 1, nIdUser );
+            daoUtil.executeQuery( );
+
+            return daoUtil.next( ) ? daoUtil.getInt( 1 ) : 0;
+        }
     }
 
     @Override
