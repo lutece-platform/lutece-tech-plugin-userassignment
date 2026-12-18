@@ -34,6 +34,7 @@
 package fr.paris.lutece.plugins.userassignment.business;
 
 import java.sql.Statement;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -62,6 +63,12 @@ public class ResourceUserDAO implements IResourceUserDAO
     @Override
     public void insert( ResourceUser resource, Plugin plugin )
     {
+        if ( resource.getDateAssignment( ) == null )
+        {
+            // The column is NOT NULL: MariaDB turns a NULL into the current time, PostgreSQL rejects it
+            resource.setDateAssignment( new Timestamp( System.currentTimeMillis( ) ) );
+        }
+
         try ( DAOUtil daoUtil = new DAOUtil( SQL_INSERT, Statement.RETURN_GENERATED_KEYS, plugin ) )
         {
             int nIndex = 0;
